@@ -2,11 +2,29 @@
 // HEROIX — Main Script
 // ──────────────────────────────────────────────────────
 
-// ── Sticky Nav ──
+// ── Sticky Nav & Mobile Menu ──
 const nav = document.getElementById('nav');
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
+
+if (menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  // Close menu when a link is clicked
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+}
 
 // ── Scroll-triggered reveals ──
 const reveals = document.querySelectorAll('.reveal');

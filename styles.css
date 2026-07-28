@@ -100,6 +100,37 @@ nav.scrolled {
   background: var(--red-bright) !important;
 }
 
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 201;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--white);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
 /* ── HERO ── */
 .hero {
   min-height: 100vh;
@@ -179,9 +210,9 @@ nav.scrolled {
 /* THE SIGNATURE ELEMENT: 3D-extruded wordmark */
 .hero-wordmark {
   font-family: var(--font-d);
-  font-size: clamp(5.5rem, 17.5vw, 17rem);
-  line-height: .86;
-  letter-spacing: .025em;
+  font-size: clamp(4.5rem, 15vw, 12rem);
+  line-height: .9;
+  letter-spacing: .02em;
   color: var(--white);
   position: relative;
   z-index: 1;
@@ -327,8 +358,8 @@ nav.scrolled {
 
 .sec-head {
   font-family: var(--font-d);
-  font-size: clamp(2.8rem, 5.5vw, 5rem);
-  line-height: .92;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: .95;
   letter-spacing: .025em;
   color: var(--white);
   margin-bottom: 64px;
@@ -1295,7 +1326,10 @@ footer {
 
 @media (max-width: 860px) {
 
-  nav,
+  nav {
+    padding: 16px 28px;
+  }
+  
   .sec,
   .stats-bar,
   footer {
@@ -1307,8 +1341,43 @@ footer {
     padding: 16px 28px;
   }
 
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.98);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 200;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    font-size: 1.5rem;
+  }
+
   .hero {
     padding: 0 28px 64px;
+    background-image: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 100%), url('Images/DSC09503.png');
+    background-size: cover, auto 88%;
+    background-position: center, right bottom;
+  }
+
+  .btn-primary {
+    padding: 12px 24px;
+    font-size: .75rem;
   }
 
   .clients-strip {
@@ -1335,16 +1404,24 @@ footer {
 
   .work-mosaic {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  .work-tile:nth-child(1),
-  .work-tile:nth-child(4) {
-    grid-column: span 1;
+    grid-auto-rows: auto;
+    gap: 24px;
   }
 
   .work-tile {
-    min-height: 240px;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+
+  .work-tile.large {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .work-tile .tile-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 40%, transparent 100%);
+    padding: 24px;
   }
 
   .footer-top {
@@ -1364,9 +1441,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .nav-links {
-    display: none;
-  }
 
   .hero-sub {
     grid-template-columns: 1fr;
